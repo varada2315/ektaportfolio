@@ -1,0 +1,200 @@
+Build a **clean academic faculty profile website** for **Dr. Ekta Singh**, an Indian agronomist and Assistant Professor specializing in Agronomy.
+
+The website must look like a **real university faculty page**, not a modern AI portfolio.
+
+Reference style:
+Simple academic layout similar to **university faculty pages or research institute profiles**.
+
+Avoid:
+• fancy gradients
+• large cards everywhere
+• AI-looking portfolio components
+• exaggerated animations
+
+Design should be **minimal, structured, text-focused, and credible**.
+
+Let the system choose a **subtle agriculture-inspired palette**, but keep the design mostly **white with minimal color accents**.
+
+---
+
+IMAGE USAGE (VERY IMPORTANT)
+
+Images will be uploaded with these names:
+
+pic1
+pic2
+pic3
+pic4
+
+Use them exactly as follows:
+
+pic4 → profile photo in header/hero
+pic1 → collaboration image 1
+pic2 → collaboration image 2
+pic3 → collaboration image 3
+
+Do not generate placeholder images.
+
+---
+
+PAGE STRUCTURE
+
+Top Navigation Bar
+
+Left side:
+Dr. Ekta Singh
+
+Right side menu:
+Home
+About
+Research
+Collaborations
+Awards
+
+---
+
+HEADER / PROFILE SECTION
+
+Two-column academic layout.
+
+LEFT SIDE
+
+Profile photo (use pic4)
+
+RIGHT SIDE
+
+Name
+Dr. Ekta Singh
+
+Title
+Assistant Professor – Agronomy
+
+Short academic introduction:
+
+Dr. Ekta Singh is an agronomy specialist recognized for her contributions in Crop Production Technology and sustainable agricultural systems. She is the recipient of the **Sir C.V. Raman State Award for Young Scientists in Agronomy (2025)**.
+
+Her work focuses on improving crop productivity, sustainable farming practices, and environmental stewardship in agriculture.
+
+---
+
+ABOUT SECTION
+
+Dr. Ekta Singh is a distinguished Indian academician, agronomist, and researcher known for her contributions to agricultural science and sustainable farming practices. She serves as an Assistant Professor in Agronomy and is dedicated to advancing agricultural innovation for the benefit of farmers and society.
+
+Her academic excellence and research contributions have earned her several recognitions including the prestigious **Sir C.V. Raman State Award for Young Scientists in Agronomy**.
+
+She was also honored with the **Certificate of Excellence (Special Attendee) at the Viksit Bharat Young Leaders Dialogue 2026**.
+
+Dr. Singh has received international recognition as **World Research Fellow (UK)** and **FRSB (UK)**. She has also been honored with the title **Icon of Bihar 2026**.
+
+Through her teaching and research, she promotes scientific innovation, sustainable agriculture, and farmer-centered development.
+
+---
+
+RESEARCH EXPERTISE
+
+Use a simple bullet layout (not large cards).
+
+Crop Physiology
+Research on photosynthetic efficiency, nutrient uptake modeling, and yield optimization.
+
+Soil–Crop Interaction
+Rhizosphere microbiome research and soil fertility management.
+
+Sustainable Agronomic Systems
+Integrated crop management, conservation tillage, and precision agriculture.
+
+Climate-Resilient Agriculture
+Research on drought-tolerant varieties and water-use optimization.
+
+---
+
+SCIENTIFIC CONTRIBUTIONS
+
+• Crop physiology research on photosynthetic efficiency and nutrient uptake modeling
+• Soil–crop interaction research and rhizosphere microbiome analysis
+• Integrated pest management and conservation tillage
+• Precision agriculture using remote sensing and IoT monitoring
+• Climate-resilient cropping systems
+• Statistical modeling including regression and GIS analysis
+
+Her work advances **crop productivity, environmental sustainability, and agronomic innovation**.
+
+---
+
+ACADEMIC COLLABORATIONS
+
+Show three simple collaboration blocks with images.
+
+Use the provided images.
+
+Collaboration 1
+
+Use pic1
+
+Dr. Nagendra Kumar Singh (N.K. Singh)
+National Professor, Dr. B.P. Pal Chair and JC Bose National Fellow
+ICAR – National Institute for Plant Biotechnology
+Indian Agricultural Research Institute (IARI), New Delhi
+
+---
+
+Collaboration 2
+
+Use pic2
+
+Dr. S. Solomon
+Former Vice Chancellor
+CSA University, Kanpur
+
+---
+
+Collaboration 3
+
+Use pic3
+
+Dr. Dinesh Kumar Singh
+Director
+Indian Sugarcane Research Institute
+Lucknow
+
+---
+
+AWARDS & RECOGNITION
+
+Sir C.V. Raman State Award for Young Scientists in Agronomy – 2025
+
+Certificate of Excellence – Viksit Bharat Young Leaders Dialogue 2026
+
+World Research Fellow – United Kingdom
+
+FRSB – United Kingdom
+
+Icon of Bihar – 2026
+
+---
+
+FOOTER
+
+Dr. Ekta Singh
+Agronomy | Crop Science | Sustainable Agriculture
+
+Keep footer simple and academic.
+
+---
+
+DESIGN GUIDELINES
+
+Typography should look academic and professional.
+
+Preferred fonts:
+Serif for headings
+Clean sans-serif for body text.
+
+Spacing should be generous.
+
+Layout should feel like a **research profile page rather than a portfolio website**.
+
+Minimal animations only (fade in sections).
+
+Overall appearance should resemble **a credible university faculty profile page**.
