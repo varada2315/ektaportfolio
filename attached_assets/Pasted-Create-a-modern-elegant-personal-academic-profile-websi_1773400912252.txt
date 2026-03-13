@@ -1,0 +1,202 @@
+Create a modern, elegant **personal academic profile website** for **Dr. Ekta Singh**, an Indian agronomist, agricultural researcher, and Assistant Professor specializing in Agronomy (Crop Production Technology / Crop Science).
+
+The website should feel like a **top university professor or research institute profile page** (similar to faculty pages of agricultural universities, IITs, or research institutes).
+
+Let the design system **automatically generate an agriculture-inspired color palette** based on themes like **sustainability, crops, soil, and nature**. The palette should look professional, calm, and research-focused rather than flashy.
+
+Do not use generic portfolio styling — the layout should feel **academic, credible, and research-driven**.
+
+IMPORTANT IMAGE RULES:
+
+I will upload images named:
+
+pic1
+pic2
+pic3
+pic4
+
+You must **use these exact images** in the layout.
+
+Do not generate or replace them with AI images.
+
+Use them like this:
+
+pic4 → Hero profile image (temporary portrait of Dr. Ekta Singh)
+pic1 → Collaboration image 1
+pic2 → Collaboration image 2
+pic3 → Collaboration image 3
+
+If the images exist in the project, they must be used directly in the layout.
+
+---
+
+WEBSITE STRUCTURE
+
+1. HERO SECTION
+
+Large title:
+
+Dr. Ekta Singh
+
+Subtitle:
+
+Assistant Professor | Agronomy Specialist | Agricultural Researcher
+
+Short introduction:
+
+Dr. Ekta Singh is an agronomy specialist recognized for her outstanding contributions in Agronomy (Crop Production Technology / Crop Science). She is a recipient of the **Sir C.V. Raman State Award for Young Scientists in Agronomy (2025)**.
+
+Her research focuses on crop productivity, sustainable farming systems, and environmentally responsible agricultural innovation.
+
+Include two buttons:
+
+Research Expertise
+Awards & Recognition
+
+Display **pic4** as the profile image in the hero section.
+
+---
+
+2. ABOUT SECTION
+
+Title:
+
+About Dr. Ekta Singh
+
+Content:
+
+Dr. Ekta Singh is a distinguished Indian academician, agronomist, and researcher known for her contributions to agricultural science, research, and sustainable farming practices. She serves as an Assistant Professor in Agronomy and is dedicated to advancing agricultural innovation and knowledge for the benefit of farmers and society.
+
+Her academic excellence and impactful research have earned her several recognitions including the prestigious **Sir C.V. Raman State Award for Young Scientists in Agronomy**.
+
+She was also honored with the **Certificate of Excellence (Special Attendee) at the Viksit Bharat Young Leaders Dialogue 2026**, recognizing her engagement with national thought leaders working toward the vision of a developed India.
+
+Dr. Singh has received international recognition as a **World Research Fellow (UK)** and **FRSB (UK)**. She has also been honored with the title **Icon of Bihar 2026**.
+
+Through her teaching, research, and public engagement, she promotes scientific innovation in agriculture, sustainable resource management, and farmer-centric development.
+
+---
+
+3. RESEARCH EXPERTISE
+
+Create visually appealing research cards.
+
+Crop Physiology
+Research on photosynthetic efficiency, nutrient uptake modeling, and yield optimization.
+
+Soil–Crop Interaction
+Rhizosphere microbiome studies and soil fertility management.
+
+Sustainable Agronomic Systems
+Integrated crop management, conservation tillage, and precision agriculture.
+
+Climate-Resilient Agriculture
+Research on drought-tolerant crops, water optimization, and biodiversity protection.
+
+---
+
+4. ADVANCED AGRONOMIC RESEARCH
+
+Title:
+
+Scientific Contributions
+
+Include the following topics:
+
+• Crop physiology research on photosynthetic efficiency and phenological optimization
+• Soil-crop interaction and rhizosphere microbiome analysis
+• Sustainable agronomic systems including integrated pest management
+• Precision agriculture using remote sensing and IoT monitoring
+• Climate-resilient agronomy focusing on drought tolerance and water efficiency
+• Statistical modeling including regression and GIS-based agricultural analysis
+
+Highlight that her work advances **crop productivity, environmental sustainability, and scientific innovation in agronomy**.
+
+---
+
+5. ACADEMIC COLLABORATIONS
+
+Create a section showing collaborations with senior scientists.
+
+Use the images provided.
+
+Card 1
+
+Use **pic1**
+
+Dr. Nagendra Kumar Singh (N.K. Singh)
+National Professor, Dr. B.P. Pal Chair and JC Bose National Fellow
+ICAR – National Institute for Plant Biotechnology
+Indian Agricultural Research Institute (IARI), New Delhi
+
+Card 2
+
+Use **pic2**
+
+Dr. S. Solomon
+Former Vice Chancellor
+CSA University, Kanpur
+
+Card 3
+
+Use **pic3**
+
+Dr. Dinesh Kumar Singh
+Director
+Indian Sugarcane Research Institute
+Lucknow
+
+---
+
+6. AWARDS & RECOGNITION
+
+Display awards in an elegant grid layout.
+
+Sir C.V. Raman State Award for Young Scientists in Agronomy – 2025
+Certificate of Excellence – Viksit Bharat Young Leaders Dialogue 2026
+World Research Fellow – United Kingdom
+FRSB – United Kingdom
+Icon of Bihar – 2026
+
+---
+
+7. VISION
+
+Title:
+
+Vision for Sustainable Agriculture
+
+Text:
+
+Dr. Ekta Singh’s work bridges the gap between modern agricultural research and practical farming applications. Her research aims to strengthen rural livelihoods, promote sustainable agriculture, and support farmer-centric development.
+
+She continues to inspire young researchers, scholars, and agricultural professionals through her scientific leadership and dedication to innovation.
+
+---
+
+8. FOOTER
+
+Include simple academic footer.
+
+Dr. Ekta Singh
+Agronomy | Crop Science | Sustainable Agriculture
+
+Navigation links:
+
+About
+Research
+Collaborations
+Awards
+
+---
+
+DESIGN STYLE
+
+Professional academic layout
+Clean typography
+Minimal but elegant
+Subtle agriculture-inspired graphics (leaves, crops, soil patterns)
+
+Animations should be subtle: smooth scrolling, fade-in sections, and hover effects on cards.
+
+The final website should look like a **credible academic researcher profile page rather than a portfolio site**.

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Dr. Ekta Singh - Academic Profile"
+version = "1.0.0"
+id = "artifacts/dr-ekta-singh"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 21035
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/dr-ekta-singh run dev"
+
+[services.env]
+PORT = "21035"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/dr-ekta-singh", "run", "build"]
+publicDir = "artifacts/dr-ekta-singh/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
