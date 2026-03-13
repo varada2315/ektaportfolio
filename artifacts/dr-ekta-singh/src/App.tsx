@@ -2,37 +2,24 @@ import { useEffect, useRef, useState } from "react";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-function useIntersectionObserver() {
+function useIntersectionObserver(threshold = 0.08) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.08 }
+      ([entry]) => { if (entry.isIntersecting) { setIsVisible(true); observer.disconnect(); } },
+      { threshold }
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
-
   return { ref, isVisible };
 }
 
 function FadeIn({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const { ref, isVisible } = useIntersectionObserver();
   return (
-    <div
-      ref={ref}
-      className={`transition-all duration-500 ease-out ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-      } ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
+    <div ref={ref} className={`transition-all duration-600 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
       {children}
     </div>
   );
@@ -43,7 +30,7 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
+    const handleScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -57,50 +44,29 @@ function Navbar() {
   ];
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        scrolled ? "bg-white border-b border-[#dde5d8] shadow-[0_1px_3px_rgba(0,0,0,0.06)]" : "bg-white border-b border-[#dde5d8]"
-      }`}
-    >
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-white/95 backdrop-blur-sm shadow-sm border-b border-[#d8e5cc]" : "bg-transparent"}`}>
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14">
-          <a href="#home" className="text-[#1a2e1a] font-semibold text-sm tracking-tight">
+        <div className="flex items-center justify-between h-16">
+          <a href="#home" className={`font-serif font-semibold text-base transition-colors ${scrolled ? "text-[#1a3020]" : "text-white"}`}>
             Dr. Ekta Singh
           </a>
-
-          <div className="hidden md:flex items-center gap-7">
+          <div className="hidden md:flex items-center gap-8">
             {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm text-[#4a5e4a] hover:text-[#1a4a1a] transition-colors"
-              >
+              <a key={link.href} href={link.href} className={`text-sm transition-colors hover:opacity-100 ${scrolled ? "text-[#3a5040] hover:text-[#1a3020]" : "text-white/80 hover:text-white"}`}>
                 {link.label}
               </a>
             ))}
           </div>
-
-          <button
-            className="md:hidden p-1 text-[#4a5e4a]"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <button className={`md:hidden p-1 transition-colors ${scrolled ? "text-[#3a5040]" : "text-white"}`} onClick={() => setMenuOpen(!menuOpen)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               {menuOpen ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M3 12h18M3 6h18M3 18h18" />}
             </svg>
           </button>
         </div>
-
         {menuOpen && (
-          <div className="md:hidden border-t border-[#dde5d8] py-2">
+          <div className="md:hidden bg-white border-t border-[#d8e5cc] py-2">
             {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="block px-2 py-2 text-sm text-[#4a5e4a] hover:text-[#1a4a1a]"
-                onClick={() => setMenuOpen(false)}
-              >
-                {link.label}
-              </a>
+              <a key={link.href} href={link.href} className="block px-2 py-2.5 text-sm text-[#3a5040] hover:text-[#1a3020] hover:bg-[#f4f8f0]" onClick={() => setMenuOpen(false)}>{link.label}</a>
             ))}
           </div>
         )}
@@ -111,55 +77,73 @@ function Navbar() {
 
 function HeroSection() {
   return (
-    <section id="home" className="pt-14 bg-white border-b border-[#dde5d8]">
-      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-14">
-        <div className="grid md:grid-cols-[220px_1fr] gap-10 items-start">
-          {/* Profile Photo */}
-          <div className="flex-shrink-0">
-            <img
-              src={`${BASE}/pic4.jpeg`}
-              alt="Dr. Ekta Singh"
-              className="w-full max-w-[220px] aspect-[3/4] object-cover object-top border border-[#ccd5c0]"
-            />
-          </div>
+    <section id="home" className="relative min-h-[92vh] flex items-center bg-[#1a3020] overflow-hidden">
+      {/* Subtle geometric texture */}
+      <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.5) 60px, rgba(255,255,255,0.5) 61px), repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.5) 60px, rgba(255,255,255,0.5) 61px)" }} />
 
-          {/* Profile Info */}
-          <div className="pt-1">
-            <h1 className="font-serif text-3xl font-bold text-[#1a2e1a] mb-1">
+      {/* Right side decorative band */}
+      <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#8aac6a]" />
+
+      <div className="relative max-w-5xl mx-auto px-6 lg:px-8 py-24 pt-32 w-full">
+        <div className="grid md:grid-cols-[1fr_280px] gap-12 items-center">
+          {/* Left: Text */}
+          <div>
+            <div className="flex items-center gap-3 mb-8">
+              <div className="h-px w-8 bg-[#8aac6a]" />
+              <span className="text-[#8aac6a] text-xs font-semibold tracking-[0.2em] uppercase">Agronomy · Crop Science</span>
+            </div>
+
+            <h1 className="font-serif text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
               Dr. Ekta Singh
             </h1>
-            <p className="text-[#3a5c3a] text-base font-medium mb-1">
+            <p className="text-[#a8c898] text-lg mb-6 font-medium">
               Assistant Professor – Agronomy
             </p>
-            <p className="text-sm text-[#5a7a5a] mb-5">
-              Crop Production Technology · Crop Science · Sustainable Agriculture
+
+            <div className="h-px w-full max-w-sm bg-white/10 mb-7" />
+
+            <p className="text-white/65 text-base leading-relaxed max-w-lg mb-8">
+              Recognized for outstanding contributions in Crop Production Technology and Crop Science.
+              Recipient of the{" "}
+              <span className="text-[#c8d8a0] font-medium">Sir C.V. Raman State Award for Young Scientists in Agronomy (2025)</span>.
             </p>
 
-            <div className="w-10 h-px bg-[#8aac7a] mb-5" />
+            <div className="flex flex-wrap gap-3">
+              <a href="#research" className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8aac6a] hover:bg-[#7a9c5a] text-white text-sm font-medium transition-colors">
+                View Research
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#awards" className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/25 text-white/75 hover:text-white hover:border-white/50 text-sm transition-colors">
+                Awards & Recognition
+              </a>
+            </div>
 
-            <p className="text-sm text-[#3a4a3a] leading-relaxed mb-5 max-w-xl">
-              Dr. Ekta Singh is an agronomy specialist recognized for her contributions in Crop Production Technology
-              and sustainable agricultural systems. She is the recipient of the{" "}
-              <span className="font-semibold text-[#1a3a1a]">
-                Sir C.V. Raman State Award for Young Scientists in Agronomy (2025)
-              </span>
-              . Her work focuses on improving crop productivity, sustainable farming practices, and environmental
-              stewardship in agriculture.
-            </p>
-
-            <div className="flex flex-wrap gap-2">
+            {/* Stats row */}
+            <div className="grid grid-cols-3 gap-0 mt-12 border-t border-white/10 pt-8">
               {[
-                "World Research Fellow, UK",
-                "FRSB, United Kingdom",
-                "Icon of Bihar 2026",
-              ].map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs px-2.5 py-1 border border-[#c0d4b0] text-[#3a5a3a] bg-[#f4f8f1]"
-                >
-                  {tag}
-                </span>
+                { num: "5+", label: "Awards" },
+                { num: "UK", label: "World Research Fellow" },
+                { num: "ICAR", label: "Collaborations" },
+              ].map((stat) => (
+                <div key={stat.label} className="pr-6">
+                  <div className="font-serif text-2xl font-bold text-white mb-0.5">{stat.num}</div>
+                  <div className="text-[#7a9c7a] text-xs">{stat.label}</div>
+                </div>
               ))}
+            </div>
+          </div>
+
+          {/* Right: Portrait */}
+          <div className="hidden md:block">
+            <div className="relative">
+              {/* Gold corner accent */}
+              <div className="absolute -top-3 -right-3 w-16 h-16 border-t-2 border-r-2 border-[#8aac6a]" />
+              <div className="absolute -bottom-3 -left-3 w-16 h-16 border-b-2 border-l-2 border-[#8aac6a]/50" />
+              <img
+                src={`${BASE}/pic4.jpeg`}
+                alt="Dr. Ekta Singh"
+                className="w-full aspect-[3/4] object-cover object-top grayscale-[15%]"
+              />
             </div>
           </div>
         </div>
@@ -168,81 +152,65 @@ function HeroSection() {
   );
 }
 
-function SectionHeading({ label, title }: { label: string; title: string }) {
-  return (
-    <div className="mb-8">
-      <p className="text-xs font-semibold tracking-widest uppercase text-[#6a9a5a] mb-2">{label}</p>
-      <h2 className="font-serif text-2xl font-bold text-[#1a2e1a]">{title}</h2>
-      <div className="w-8 h-0.5 bg-[#8aac7a] mt-3" />
-    </div>
-  );
-}
-
 function AboutSection() {
   return (
-    <section id="about" className="bg-[#f8faf6] border-b border-[#dde5d8]">
-      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-14">
-        <FadeIn>
-          <SectionHeading label="Academic Profile" title="About Dr. Ekta Singh" />
-        </FadeIn>
-
-        <div className="grid md:grid-cols-[2fr_1fr] gap-10">
-          <FadeIn delay={100}>
-            <div className="space-y-4 text-sm text-[#3a4a3a] leading-relaxed">
-              <p>
-                Dr. Ekta Singh is a distinguished Indian academician, agronomist, and researcher known for her
-                contributions to agricultural science and sustainable farming practices. She serves as an Assistant
-                Professor in Agronomy and is dedicated to advancing agricultural innovation for the benefit of
-                farmers and society.
-              </p>
-              <p>
-                Her academic excellence and research contributions have earned her several recognitions including
-                the prestigious{" "}
-                <span className="font-semibold text-[#1a3a1a]">
-                  Sir C.V. Raman State Award for Young Scientists in Agronomy
-                </span>
-                .
-              </p>
-              <p>
-                She was also honored with the{" "}
-                <span className="font-semibold text-[#1a3a1a]">
-                  Certificate of Excellence (Special Attendee) at the Viksit Bharat Young Leaders Dialogue 2026
-                </span>
-                , recognizing her engagement with national thought leaders working toward the vision of a
-                developed India.
-              </p>
-              <p>
-                Dr. Singh has received international recognition as{" "}
-                <span className="font-semibold text-[#1a3a1a]">World Research Fellow (UK)</span> and{" "}
-                <span className="font-semibold text-[#1a3a1a]">FRSB (UK)</span>. She has also been honored with
-                the title <span className="font-semibold text-[#1a3a1a]">Icon of Bihar 2026</span>.
-              </p>
-              <p>
-                Through her teaching and research, she promotes scientific innovation, sustainable agriculture,
-                and farmer-centered development.
-              </p>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={200}>
-            <div className="border border-[#dde5d8] bg-white p-5">
-              <h4 className="font-semibold text-[#1a2e1a] text-sm mb-4">Credentials</h4>
-              <div className="space-y-3">
-                {[
-                  { icon: "▸", label: "Assistant Professor, Agronomy" },
-                  { icon: "▸", label: "World Research Fellow, UK" },
-                  { icon: "▸", label: "FRSB – United Kingdom" },
-                  { icon: "▸", label: "Icon of Bihar 2026" },
-                  { icon: "▸", label: "Sir C.V. Raman State Awardee" },
-                ].map((item) => (
-                  <div key={item.label} className="flex items-start gap-2">
-                    <span className="text-[#6a9a5a] text-xs mt-0.5 flex-shrink-0">{item.icon}</span>
-                    <span className="text-xs text-[#3a4a3a]">{item.label}</span>
-                  </div>
-                ))}
+    <section id="about" className="bg-white">
+      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-20">
+        <div className="grid md:grid-cols-[200px_1fr] gap-12">
+          {/* Left label column */}
+          <FadeIn>
+            <div className="md:pt-1.5">
+              <div className="writing-mode-vertical hidden md:block">
+                <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#7aaa5a] mb-4">01</p>
+                <h2 className="font-serif text-2xl font-bold text-[#1a3020]">About</h2>
+                <div className="w-px h-12 bg-[#8aac6a]/40 mt-4" />
+              </div>
+              {/* Mobile heading */}
+              <div className="md:hidden mb-6">
+                <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#7aaa5a] mb-1">01</p>
+                <h2 className="font-serif text-2xl font-bold text-[#1a3020]">About</h2>
+                <div className="w-8 h-0.5 bg-[#8aac6a] mt-3" />
               </div>
             </div>
           </FadeIn>
+
+          <div className="space-y-6">
+            <FadeIn delay={80}>
+              <p className="text-[#334a33] leading-relaxed">
+                Dr. Ekta Singh is a distinguished Indian academician, agronomist, and researcher known for her
+                contributions to agricultural science and sustainable farming practices. She serves as an Assistant
+                Professor in Agronomy and is dedicated to advancing agricultural innovation for the benefit of farmers
+                and society.
+              </p>
+            </FadeIn>
+            <FadeIn delay={140}>
+              <p className="text-[#334a33] leading-relaxed">
+                Her academic excellence and research contributions have earned her several recognitions including the
+                prestigious{" "}
+                <span className="font-semibold text-[#1a3020]">Sir C.V. Raman State Award for Young Scientists in Agronomy</span>.
+                She was also honored with the{" "}
+                <span className="font-semibold text-[#1a3020]">Certificate of Excellence (Special Attendee) at the Viksit Bharat Young Leaders Dialogue 2026</span>.
+              </p>
+            </FadeIn>
+            <FadeIn delay={200}>
+              <p className="text-[#334a33] leading-relaxed">
+                Dr. Singh has received international recognition as{" "}
+                <span className="font-semibold text-[#1a3020]">World Research Fellow (UK)</span> and{" "}
+                <span className="font-semibold text-[#1a3020]">FRSB (UK)</span>. She has also been honored with the
+                title <span className="font-semibold text-[#1a3020]">Icon of Bihar 2026</span>. Through her teaching
+                and research, she promotes scientific innovation, sustainable agriculture, and farmer-centered development.
+              </p>
+            </FadeIn>
+
+            {/* Credential chips row */}
+            <FadeIn delay={260}>
+              <div className="flex flex-wrap gap-2 pt-2">
+                {["Assistant Professor, Agronomy", "World Research Fellow, UK", "FRSB – United Kingdom", "Icon of Bihar 2026", "Sir C.V. Raman Awardee"].map((tag) => (
+                  <span key={tag} className="text-xs px-3 py-1.5 bg-[#f2f7ed] border border-[#c4d8b4] text-[#3a5a30]">{tag}</span>
+                ))}
+              </div>
+            </FadeIn>
+          </div>
         </div>
       </div>
     </section>
@@ -251,22 +219,10 @@ function AboutSection() {
 
 function ResearchSection() {
   const areas = [
-    {
-      title: "Crop Physiology",
-      desc: "Research on photosynthetic efficiency, nutrient uptake modeling, and yield optimization.",
-    },
-    {
-      title: "Soil–Crop Interaction",
-      desc: "Rhizosphere microbiome research and soil fertility management.",
-    },
-    {
-      title: "Sustainable Agronomic Systems",
-      desc: "Integrated crop management, conservation tillage, and precision agriculture.",
-    },
-    {
-      title: "Climate-Resilient Agriculture",
-      desc: "Research on drought-tolerant varieties and water-use optimization.",
-    },
+    { num: "01", title: "Crop Physiology", desc: "Research on photosynthetic efficiency, nutrient uptake modeling, and yield optimization." },
+    { num: "02", title: "Soil–Crop Interaction", desc: "Rhizosphere microbiome research and soil fertility management." },
+    { num: "03", title: "Sustainable Agronomic Systems", desc: "Integrated crop management, conservation tillage, and precision agriculture." },
+    { num: "04", title: "Climate-Resilient Agriculture", desc: "Research on drought-tolerant varieties and water-use optimization." },
   ];
 
   const contributions = [
@@ -279,41 +235,51 @@ function ResearchSection() {
   ];
 
   return (
-    <section id="research" className="bg-white border-b border-[#dde5d8]">
-      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-14">
+    <section id="research" className="bg-[#f4f8f0]">
+      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-20">
         <FadeIn>
-          <SectionHeading label="Areas of Focus" title="Research Expertise" />
+          <div className="flex items-end justify-between mb-12">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#7aaa5a] mb-1">02</p>
+              <h2 className="font-serif text-2xl font-bold text-[#1a3020]">Research Expertise</h2>
+              <div className="w-8 h-0.5 bg-[#8aac6a] mt-3" />
+            </div>
+          </div>
         </FadeIn>
 
-        <div className="grid md:grid-cols-2 gap-0 border border-[#dde5d8] mb-10">
+        {/* Numbered research areas */}
+        <div className="grid md:grid-cols-2 gap-px bg-[#d4e8c4] border border-[#d4e8c4] mb-12">
           {areas.map((area, i) => (
-            <FadeIn key={area.title} delay={i * 60}>
-              <div className={`p-6 ${i % 2 === 0 ? "border-r border-[#dde5d8]" : ""} ${i < 2 ? "border-b border-[#dde5d8]" : ""}`}>
-                <h3 className="font-semibold text-[#1a2e1a] text-sm mb-2">{area.title}</h3>
-                <p className="text-sm text-[#4a5e4a] leading-relaxed">{area.desc}</p>
+            <FadeIn key={area.title} delay={i * 70}>
+              <div className="bg-white p-7 hover:bg-[#f8fbf5] transition-colors group">
+                <div className="flex items-start gap-4">
+                  <span className="font-serif text-3xl font-bold text-[#d4e8c4] group-hover:text-[#8aac6a] transition-colors leading-none mt-1">{area.num}</span>
+                  <div>
+                    <h3 className="font-semibold text-[#1a3020] mb-2">{area.title}</h3>
+                    <p className="text-sm text-[#4a6040] leading-relaxed">{area.desc}</p>
+                  </div>
+                </div>
               </div>
             </FadeIn>
           ))}
         </div>
 
+        {/* Scientific Contributions — dark band */}
         <FadeIn delay={100}>
-          <div>
-            <h3 className="font-semibold text-[#1a2e1a] text-sm mb-4 uppercase tracking-wide text-xs">
-              Scientific Contributions
-            </h3>
-            <ul className="space-y-2">
-              {contributions.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-[#3a4a3a]">
-                  <span className="text-[#6a9a5a] flex-shrink-0 mt-0.5">•</span>
-                  <span className="leading-relaxed">{item}</span>
-                </li>
+          <div className="bg-[#1a3020] px-8 py-8">
+            <h3 className="text-xs font-semibold tracking-[0.2em] uppercase text-[#8aac6a] mb-5">Scientific Contributions</h3>
+            <div className="grid md:grid-cols-2 gap-x-10 gap-y-2.5">
+              {contributions.map((c) => (
+                <div key={c} className="flex items-start gap-3">
+                  <span className="text-[#8aac6a] flex-shrink-0 mt-1 text-xs">→</span>
+                  <span className="text-white/70 text-sm leading-relaxed">{c}</span>
+                </div>
               ))}
-            </ul>
-            <p className="mt-5 text-sm text-[#4a5e4a] leading-relaxed border-t border-[#dde5d8] pt-5">
-              Her work advances{" "}
-              <span className="font-semibold text-[#1a3a1a]">crop productivity</span>,{" "}
-              <span className="font-semibold text-[#1a3a1a]">environmental sustainability</span>, and{" "}
-              <span className="font-semibold text-[#1a3a1a]">agronomic innovation</span>.
+            </div>
+            <p className="mt-6 text-sm text-white/45 border-t border-white/10 pt-5">
+              Her work advances <span className="text-[#a8c898] font-medium">crop productivity</span>,{" "}
+              <span className="text-[#a8c898] font-medium">environmental sustainability</span>, and{" "}
+              <span className="text-[#a8c898] font-medium">agronomic innovation</span>.
             </p>
           </div>
         </FadeIn>
@@ -348,28 +314,36 @@ const collaborators = [
 
 function CollaborationsSection() {
   return (
-    <section id="collaborations" className="bg-[#f8faf6] border-b border-[#dde5d8]">
-      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-14">
+    <section id="collaborations" className="bg-white">
+      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-20">
         <FadeIn>
-          <SectionHeading label="Academic Network" title="Academic Collaborations" />
+          <div className="mb-12">
+            <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#7aaa5a] mb-1">03</p>
+            <h2 className="font-serif text-2xl font-bold text-[#1a3020]">Academic Collaborations</h2>
+            <div className="w-8 h-0.5 bg-[#8aac6a] mt-3" />
+          </div>
         </FadeIn>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-3 gap-7">
           {collaborators.map((c, i) => (
             <FadeIn key={c.name} delay={i * 100}>
-              <div className="bg-white border border-[#dde5d8]">
-                <div className="overflow-hidden">
+              <div className="group">
+                <div className="overflow-hidden border border-[#d4e8c4] mb-4">
                   <img
                     src={`${BASE}/${c.image}`}
                     alt={c.name}
-                    className="w-full aspect-[4/3] object-cover object-center hover:scale-[1.02] transition-transform duration-500"
+                    className="w-full aspect-[4/3] object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
                   />
                 </div>
-                <div className="p-4 border-t border-[#dde5d8]">
-                  <h3 className="font-semibold text-[#1a2e1a] text-sm leading-snug mb-1">{c.name}</h3>
-                  <p className="text-xs text-[#6a9a5a] font-medium mb-2 leading-snug">{c.role}</p>
-                  <p className="text-xs text-[#4a5e4a] leading-relaxed">{c.institution}</p>
-                  {c.sub && <p className="text-xs text-[#7a8e7a]">{c.sub}</p>}
+                <div className="pl-0.5">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <div className="w-3 h-px bg-[#8aac6a]" />
+                    <span className="text-[10px] font-semibold tracking-widest uppercase text-[#7aaa5a]">Collaborator {String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                  <h3 className="font-semibold text-[#1a3020] text-sm mb-1 leading-snug">{c.name}</h3>
+                  <p className="text-xs text-[#5a7a50] leading-relaxed mb-1.5">{c.role}</p>
+                  <p className="text-xs text-[#7a9070] leading-relaxed">{c.institution}</p>
+                  {c.sub && <p className="text-xs text-[#9aaa90]">{c.sub}</p>}
                 </div>
               </div>
             </FadeIn>
@@ -382,56 +356,39 @@ function CollaborationsSection() {
 
 function AwardsSection() {
   const awards = [
-    {
-      title: "Sir C.V. Raman State Award for Young Scientists in Agronomy",
-      year: "2025",
-      body: "State Government Recognition",
-    },
-    {
-      title: "Certificate of Excellence – Viksit Bharat Young Leaders Dialogue",
-      year: "2026",
-      body: "Special Attendee Honour",
-    },
-    {
-      title: "World Research Fellow",
-      year: "International",
-      body: "United Kingdom",
-    },
-    {
-      title: "FRSB – Fellow of the Royal Society of Biology",
-      year: "International",
-      body: "United Kingdom",
-    },
-    {
-      title: "Icon of Bihar",
-      year: "2026",
-      body: "State Recognition",
-    },
+    { title: "Sir C.V. Raman State Award for Young Scientists in Agronomy", year: "2025", body: "State Government Recognition", highlight: true },
+    { title: "Certificate of Excellence – Viksit Bharat Young Leaders Dialogue", year: "2026", body: "Special Attendee Honour", highlight: false },
+    { title: "World Research Fellow", year: "International", body: "United Kingdom", highlight: true },
+    { title: "FRSB – Fellow of the Royal Society of Biology", year: "International", body: "United Kingdom", highlight: false },
+    { title: "Icon of Bihar", year: "2026", body: "State Recognition", highlight: true },
   ];
 
   return (
-    <section id="awards" className="bg-white border-b border-[#dde5d8]">
-      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-14">
+    <section id="awards" className="bg-[#1a3020]">
+      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-20">
         <FadeIn>
-          <SectionHeading label="Honors & Distinctions" title="Awards & Recognition" />
+          <div className="mb-12">
+            <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#8aac6a] mb-1">04</p>
+            <h2 className="font-serif text-2xl font-bold text-white">Awards & Recognition</h2>
+            <div className="w-8 h-0.5 bg-[#8aac6a] mt-3" />
+          </div>
         </FadeIn>
 
-        <div className="space-y-0 border border-[#dde5d8]">
+        <div className="space-y-0">
           {awards.map((award, i) => (
-            <FadeIn key={award.title} delay={i * 60}>
-              <div
-                className={`flex items-start gap-5 px-6 py-5 ${
-                  i < awards.length - 1 ? "border-b border-[#dde5d8]" : ""
-                } hover:bg-[#f8faf6] transition-colors`}
-              >
-                <div className="flex-shrink-0 text-right min-w-[80px]">
-                  <span className="text-xs font-semibold text-[#6a9a5a]">{award.year}</span>
+            <FadeIn key={award.title} delay={i * 70}>
+              <div className={`flex items-start gap-6 py-5 border-b border-white/8 hover:bg-white/[0.04] transition-colors px-2 -mx-2 ${i === 0 ? "border-t border-white/8" : ""}`}>
+                <div className="flex-shrink-0 w-24 text-right">
+                  <span className={`text-xs font-semibold ${award.highlight ? "text-[#8aac6a]" : "text-white/35"}`}>{award.year}</span>
                 </div>
-                <div className="w-px self-stretch bg-[#dde5d8] flex-shrink-0" />
-                <div>
-                  <h3 className="font-semibold text-[#1a2e1a] text-sm mb-0.5">{award.title}</h3>
-                  <p className="text-xs text-[#7a8e7a]">{award.body}</p>
+                <div className="flex-shrink-0 w-px self-stretch bg-white/10" />
+                <div className="flex-1">
+                  <h3 className="text-white/90 text-sm font-medium leading-snug mb-0.5">{award.title}</h3>
+                  <p className="text-white/35 text-xs">{award.body}</p>
                 </div>
+                {award.highlight && (
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#8aac6a] mt-1.5" />
+                )}
               </div>
             </FadeIn>
           ))}
@@ -441,27 +398,62 @@ function AwardsSection() {
   );
 }
 
+function VisionSection() {
+  return (
+    <section className="bg-[#f4f8f0] border-t border-[#d4e8c4]">
+      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-16">
+        <div className="grid md:grid-cols-[1fr_1px_1fr] gap-0 md:divide-x-0">
+          <FadeIn>
+            <div className="md:pr-12 mb-10 md:mb-0">
+              <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#7aaa5a] mb-4">Research Philosophy</p>
+              <blockquote className="font-serif text-xl text-[#1a3020] leading-relaxed">
+                "Bridging modern agricultural research with practical farming applications to strengthen rural livelihoods
+                and promote a sustainable, farmer-centric future."
+              </blockquote>
+              <p className="text-[#7a9070] text-sm mt-4">— Dr. Ekta Singh</p>
+            </div>
+          </FadeIn>
+
+          <div className="hidden md:block w-px bg-[#d4e8c4] mx-12" />
+
+          <FadeIn delay={120}>
+            <div className="space-y-4">
+              {[
+                { icon: "↗", label: "Sustainable Innovation", desc: "Merging traditional agronomic knowledge with modern precision tools." },
+                { icon: "◎", label: "Farmer Partnership", desc: "Translating research into practical, field-applicable solutions." },
+                { icon: "⊞", label: "Environmental Stewardship", desc: "Championing conservation practices and biodiversity preservation." },
+              ].map((item) => (
+                <div key={item.label} className="flex items-start gap-4">
+                  <span className="text-[#8aac6a] font-mono text-sm mt-0.5 flex-shrink-0">{item.icon}</span>
+                  <div>
+                    <h4 className="text-sm font-semibold text-[#1a3020] mb-0.5">{item.label}</h4>
+                    <p className="text-xs text-[#5a7040] leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </FadeIn>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
-    <footer className="bg-[#1a2e1a] py-8">
+    <footer className="bg-[#111e11] py-8">
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="text-center md:text-left">
-            <p className="text-white/85 font-semibold text-sm font-serif">Dr. Ekta Singh</p>
-            <p className="text-white/40 text-xs mt-0.5">Agronomy | Crop Science | Sustainable Agriculture</p>
+            <p className="text-white/80 font-serif font-semibold text-sm">Dr. Ekta Singh</p>
+            <p className="text-white/35 text-xs mt-0.5">Agronomy | Crop Science | Sustainable Agriculture</p>
           </div>
           <div className="flex items-center gap-6">
             {["About", "Research", "Collaborations", "Awards"].map((link) => (
-              <a
-                key={link}
-                href={`#${link.toLowerCase()}`}
-                className="text-xs text-white/35 hover:text-white/60 transition-colors"
-              >
-                {link}
-              </a>
+              <a key={link} href={`#${link.toLowerCase()}`} className="text-xs text-white/30 hover:text-white/55 transition-colors">{link}</a>
             ))}
           </div>
-          <p className="text-xs text-white/25">© {new Date().getFullYear()}</p>
+          <p className="text-xs text-white/20">© {new Date().getFullYear()}</p>
         </div>
       </div>
     </footer>
@@ -477,6 +469,7 @@ export default function App() {
       <ResearchSection />
       <CollaborationsSection />
       <AwardsSection />
+      <VisionSection />
       <Footer />
     </div>
   );
