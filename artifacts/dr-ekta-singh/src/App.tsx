@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { Switch, Route, Router as WouterRouter, Link, useLocation } from "wouter";
 import CollaborationsPage from "./pages/CollaborationsPage";
+import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -114,7 +116,7 @@ function HeroSection() {
           <div>
             <div className="flex items-center gap-3 mb-8">
               <div className="h-px w-8 bg-[#8aac6a]" />
-              <span className="text-[#8aac6a] text-xs font-semibold tracking-[0.2em] uppercase">Agronomy · Crop Science</span>
+              <span className="text-[#8aac6a] text-xs font-semibold tracking-[0.2em] uppercase">Agronomy · Integrated Farming System (IFS)</span>
             </div>
 
             <h1 className="font-serif text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
@@ -124,7 +126,7 @@ function HeroSection() {
             <div className="h-px w-full max-w-sm bg-white/10 mb-7" />
 
             <p className="text-white/65 text-base leading-relaxed max-w-lg mb-8">
-              Recognized for outstanding contributions in Crop Production Technology and Crop Science.
+              Recognized for outstanding contributions in Crop Production Technology and Integrated Farming System (IFS).
               Recipient of the{" "}
               <span className="text-[#c8d8a0] font-medium">Sir C.V. Raman State Award for Young Scientists in Agronomy (2025)</span>.
             </p>
@@ -208,13 +210,13 @@ function AboutSection() {
               <p className="text-[#334a33] leading-relaxed">
                 Dr. Singh has received international recognition as{" "}
                 <span className="font-semibold text-[#1a3020]">World Research Fellow (UK)</span> and{" "}
-                <span className="font-semibold text-[#1a3020]">FRSB (UK)</span>. She has also been honored with the
+                <span className="font-semibold text-[#1a3020]">FRS (UK)</span>. She has also been honored with the
                 title <span className="font-semibold text-[#1a3020]">Icon of Bihar 2026</span>.
               </p>
             </FadeIn>
             <FadeIn delay={260}>
               <div className="flex flex-wrap gap-2 pt-2">
-                {["Assistant Professor, Agronomy", "World Research Fellow, UK", "FRSB – United Kingdom", "Icon of Bihar 2026", "Sir C.V. Raman Awardee"].map((tag) => (
+                {["Assistant Professor, Agronomy", "World Research Fellow, UK", "FRS – United Kingdom", "Icon of Bihar 2026", "Sir C.V. Raman Awardee"].map((tag) => (
                   <span key={tag} className="text-xs px-3 py-1.5 bg-[#f2f7ed] border border-[#c4d8b4] text-[#3a5a30]">{tag}</span>
                 ))}
               </div>
@@ -228,18 +230,15 @@ function AboutSection() {
 
 function ResearchSection() {
   const areas = [
-    { num: "01", title: "Crop Physiology", desc: "Research on photosynthetic efficiency, nutrient uptake modeling, and yield optimization." },
-    { num: "02", title: "Soil–Crop Interaction", desc: "Rhizosphere microbiome research and soil fertility management." },
-    { num: "03", title: "Sustainable Agronomic Systems", desc: "Integrated crop management, conservation tillage, and precision agriculture." },
-    { num: "04", title: "Climate-Resilient Agriculture", desc: "Research on drought-tolerant varieties and water-use optimization." },
-  ];
-  const contributions = [
-    "Crop physiology research on photosynthetic efficiency and nutrient uptake modeling",
-    "Soil–crop interaction research and rhizosphere microbiome analysis",
-    "Integrated pest management and conservation tillage",
-    "Precision agriculture using remote sensing and IoT monitoring",
-    "Climate-resilient cropping systems",
-    "Statistical modeling including regression and GIS analysis",
+    { num: "01", title: "Precision & Digital Agriculture", desc: "GPS, GIS, Remote Sensing, and Drones for soil mapping, variable rate inputs, NDVI crop health monitoring, and AI-based yield prediction using DSSAT, APSIM, InfoCrop." },
+    { num: "02", title: "Smart Irrigation & Water Tech", desc: "IoT soil moisture sensors, automated drip/sprinkler, satellite-based irrigation scheduling, and AI advisories for maximum Water Use Efficiency – \"More Crop Per Drop\"." },
+    { num: "03", title: "Integrated Farming Systems (IFS)", desc: "Core: Crop + Livestock + Poultry + Fish + Agroforestry + Horticulture + Bee Keeping + Mushroom Cultivation + Vermi Compost Unit. Tech Support: IoT for nutrient recycling, biogas integration, farm waste-to-wealth circular models." },
+    { num: "04", title: "Natural Farming – Tech Validated", desc: "Scientific backing of Jeevamrit, Beejamrit, Ghanjeevamrit using microbiome studies. Sensors for Whapasa monitoring, zero-till tools, and digital platforms for natural farming certification." },
+    { num: "05", title: "Organic Farming with Innovation", desc: "NPOP-certified systems using bio-inputs, drone spraying of biopesticides, blockchain traceability, and IoT-based compost/vermibed monitoring for quality control." },
+    { num: "06", title: "Vertical Farming & Protected Cultivation", desc: "Hydroponics, aeroponics, aquaponics with automated LED lights, climate control AI, and nutrient dosing. Ideal for urban horticulture and leafy vegetables year-round." },
+    { num: "07", title: "Conservation Agriculture Technology", desc: "Zero-till drills, happy seeder, super seeder, laser levelers, and mulchers. Follows 3 principles: minimal soil disturbance + permanent soil cover + crop diversification." },
+    { num: "08", title: "Biotechnology & Nanotechnology", desc: "Nano-urea, nano-DAP, CRISPR climate-resilient crops, biofertilizers, nano-encapsulated inputs, and PGPR for higher input efficiency and lower carbon footprint." },
+    { num: "09", title: "AI, Robotics & Big Data in Agronomy", desc: "Autonomous tractors, robotic weeders, computer vision for pest/disease alerts, \"SoilGPT\" for instant soil analysis, and big data analytics for real-time decision making." },
   ];
 
   return (
@@ -253,10 +252,10 @@ function ResearchSection() {
           </div>
         </FadeIn>
 
-        <div className="grid md:grid-cols-2 gap-px bg-[#d4e8c4] border border-[#d4e8c4] mb-12">
+        <div className="grid md:grid-cols-2 gap-px bg-[#d4e8c4] border border-[#d4e8c4]">
           {areas.map((area, i) => (
             <FadeIn key={area.title} delay={i * 70}>
-              <div className="bg-white p-7 hover:bg-[#f8fbf5] transition-colors group">
+              <div className="bg-white p-7 hover:bg-[#f8fbf5] transition-colors group h-full">
                 <div className="flex items-start gap-4">
                   <span className="font-serif text-3xl font-bold text-[#d4e8c4] group-hover:text-[#8aac6a] transition-colors leading-none mt-1">{area.num}</span>
                   <div>
@@ -268,31 +267,30 @@ function ResearchSection() {
             </FadeIn>
           ))}
         </div>
-
-        <FadeIn delay={100}>
-          <div className="bg-[#1a3020] px-8 py-8">
-            <h3 className="text-xs font-semibold tracking-[0.2em] uppercase text-[#8aac6a] mb-5">Scientific Contributions</h3>
-            <div className="grid md:grid-cols-2 gap-x-10 gap-y-2.5">
-              {contributions.map((c) => (
-                <div key={c} className="flex items-start gap-3">
-                  <span className="text-[#8aac6a] flex-shrink-0 mt-1 text-xs">→</span>
-                  <span className="text-white/70 text-sm leading-relaxed">{c}</span>
-                </div>
-              ))}
-            </div>
-            <p className="mt-6 text-sm text-white/45 border-t border-white/10 pt-5">
-              Her work advances <span className="text-[#a8c898] font-medium">crop productivity</span>,{" "}
-              <span className="text-[#a8c898] font-medium">environmental sustainability</span>, and{" "}
-              <span className="text-[#a8c898] font-medium">agronomic innovation</span>.
-            </p>
-          </div>
-        </FadeIn>
       </div>
     </section>
   );
 }
 
 function CollaborationsPreview() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" }, [Autoplay({ delay: 3000, stopOnInteraction: false })]);
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev();
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext();
+  }, [emblaApi]);
+
+  const slides = [
+    { img: "pic1.jpeg", name: "Dr. N.K. Singh", role: "National Professor, ICAR-NIPB" },
+    { img: "collab1.jpeg", name: "Dr. U.S. Gautam & Dr. A.K. Singh", role: "Ex. Vice Chancellors, BAUT & CSA" },
+    { img: "collab4.jpeg", name: "Dr. J. Singh & Dr. T.K. Srivastava", role: "Principal Scientists, UPCSR & ICAR-IISR" },
+    { img: "collab2.jpeg", name: "Dr. Anil Kumar Singh", role: "Director Research, RPCAU, Pusa" },
+    { img: "pic3.jpeg", name: "Dr. Dinesh Kumar Singh", role: "EX - Director, ICAR-ISRI" },
+  ];
+
   return (
     <section id="collaborations" className="bg-white">
       <div className="max-w-5xl mx-auto px-6 lg:px-8 py-20">
@@ -303,33 +301,43 @@ function CollaborationsPreview() {
               <h2 className="font-serif text-2xl font-bold text-[#1a3020]">Academic Collaborations</h2>
               <div className="w-8 h-0.5 bg-[#8aac6a] mt-3" />
             </div>
-            <a href={`${BASE}/gallery`} className="hidden md:inline-flex items-center gap-2 text-sm text-[#3a5a30] hover:text-[#1a3020] border-b border-[#8aac6a]/40 pb-0.5 transition-colors">
-              View gallery
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
+            <div className="hidden md:flex items-center gap-4">
+              <div className="flex gap-2">
+                <button onClick={scrollPrev} className="w-8 h-8 flex items-center justify-center rounded-full border border-[#d4e8c4] text-[#3a5a30] hover:bg-[#f4f8f0] transition-colors">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button onClick={scrollNext} className="w-8 h-8 flex items-center justify-center rounded-full border border-[#d4e8c4] text-[#3a5a30] hover:bg-[#f4f8f0] transition-colors">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+              </div>
+              <div className="w-px h-6 bg-[#d4e8c4] mx-2" />
+              <a href={`${BASE}/gallery`} className="inline-flex items-center gap-2 text-sm text-[#3a5a30] hover:text-[#1a3020] border-b border-[#8aac6a]/40 pb-0.5 transition-colors">
+                View gallery
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
           </div>
         </FadeIn>
 
-        {/* Preview strip — 3 images side by side */}
-        <div className="grid md:grid-cols-3 gap-5 mb-8">
-          {[
-            { img: "pic1.jpeg", name: "Dr. N.K. Singh", role: "National Professor, ICAR-NIPB, IARI New Delhi" },
-            { img: "collab1.jpeg", name: "Dr. U.S. Gautam & Dr. A.K. Singh", role: "Ex. Vice Chancellors, BAUT & CSA University" },
-            { img: "collab4.jpeg", name: "Dr. J. Singh & Dr. T.K. Srivastava", role: "Principal Scientists, UPCSR & ICAR-IISR" },
-          ].map((item, i) => (
-            <FadeIn key={item.img} delay={i * 80}>
-              <div className="group overflow-hidden border border-[#d4e8c4]">
-                <div className="overflow-hidden aspect-[4/3]">
-                  <img src={`${BASE}/${item.img}`} alt={item.name} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+        <FadeIn delay={100}>
+          <div className="overflow-hidden cursor-grab active:cursor-grabbing mb-8" ref={emblaRef}>
+            <div className="flex -ml-5">
+              {slides.map((item) => (
+                <div key={item.img} className="flex-[0_0_85%] sm:flex-[0_0_50%] md:flex-[0_0_33.333%] min-w-0 pl-5">
+                  <div className="group overflow-hidden border border-[#d4e8c4] h-full bg-white select-none">
+                    <div className="overflow-hidden aspect-[4/3] flex-shrink-0 bg-[#f4f8f0] flex items-center justify-center p-2">
+                      <img src={`${BASE}/${item.img}`} alt={item.name} className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500 pointer-events-none" />
+                    </div>
+                    <div className="p-4 border-t border-[#d4e8c4]">
+                      <p className="font-semibold text-[#1a3020] text-xs leading-snug">{item.name}</p>
+                      <p className="text-xs text-[#7a9070] mt-0.5 leading-snug">{item.role}</p>
+                    </div>
+                  </div>
                 </div>
-                <div className="p-4 border-t border-[#d4e8c4]">
-                  <p className="font-semibold text-[#1a3020] text-xs leading-snug">{item.name}</p>
-                  <p className="text-xs text-[#7a9070] mt-0.5 leading-snug">{item.role}</p>
-                </div>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
+              ))}
+            </div>
+          </div>
+        </FadeIn>
 
         <FadeIn delay={200}>
           <a href={`${BASE}/gallery`} className="md:hidden inline-flex items-center gap-2 text-sm text-[#3a5a30] hover:text-[#1a3020] border-b border-[#8aac6a]/40 pb-0.5 transition-colors">
@@ -346,7 +354,7 @@ function AwardsSection() {
     { title: "Sir C.V. Raman State Award for Young Scientists in Agronomy", year: "2025", body: "State Government Recognition", highlight: true },
     { title: "Certificate of Excellence – Viksit Bharat Young Leaders Dialogue", year: "2026", body: "Special Attendee Honour", highlight: false },
     { title: "World Research Fellow", year: "International", body: "United Kingdom", highlight: true },
-    { title: "FRSB – Fellow of the Royal Society of Biology", year: "International", body: "United Kingdom", highlight: false },
+    { title: "FRS – Fellow of the Royal Society", year: "International", body: "United Kingdom", highlight: false },
     { title: "Icon of Bihar", year: "2026", body: "State Recognition", highlight: true },
   ];
 
@@ -394,7 +402,8 @@ function MembershipsSection() {
     "American Society of Agronomy",
     "Crop Science Society of American",
     "Soil Science Society of America",
-    "Indian Institute of Public Administration"
+    "Indian Institute of Public Administration",
+    "Royal Agricultural Society of England"
   ];
 
   return (
@@ -470,7 +479,7 @@ function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="text-center md:text-left">
             <p className="text-white/80 font-serif font-semibold text-sm">Dr. Ekta Singh</p>
-            <p className="text-white/35 text-xs mt-0.5">Agronomy | Crop Science | Sustainable Agriculture</p>
+            <p className="text-white/35 text-xs mt-0.5">Agronomy | Integrated Farming System (IFS) | Sustainable Agriculture</p>
           </div>
           <div className="flex items-center gap-6">
             {[

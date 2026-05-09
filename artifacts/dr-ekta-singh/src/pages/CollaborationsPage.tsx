@@ -68,7 +68,7 @@ const allCollaborations: Collaborator[] = [
   {
     image: "pic3.jpeg",
     people: [
-      { name: "Dr. Dinesh Kumar Singh", role: "Director", institution: "Indian Sugarcane Research Institute (ICAR-IISR), Lucknow" },
+      { name: "Dr. Dinesh Kumar Singh", role: "EX - Director", institution: "Indian Sugarcane Research Institute (ICAR - ISRI)" },
     ],
   },
   {
@@ -120,10 +120,18 @@ function CollabCard({ collab, index }: { collab: Collaborator; index: number }) 
 }
 
 export default function CollaborationsPage() {
-  const [activeTab, setActiveTab] = useState<"collaborations" | "awards">("collaborations");
+  const [activeTab, setActiveTab] = useState<"collaborations" | "awards" | "fieldwork">("collaborations");
+
+  const fieldworkImages = [
+    "fieldwork/field1.jpeg",
+    "fieldwork/field2.jpeg",
+    "fieldwork/field3.jpeg",
+    "fieldwork/field4.jpeg",
+    "fieldwork/field5.jpeg",
+    "fieldwork/field6.jpeg",
+  ];
 
   const awardsImages = [
-    "awards/award1.jpeg",
     "awards/award2.jpeg",
     "awards/award3.jpeg",
     "awards/award4.jpeg",
@@ -189,6 +197,16 @@ export default function CollaborationsPage() {
             >
               Awards
             </button>
+            <button
+              onClick={() => setActiveTab("fieldwork")}
+              className={`py-4 text-sm font-medium transition-colors border-b-2 ${
+                activeTab === "fieldwork"
+                  ? "border-[#8aac6a] text-[#1a3020]"
+                  : "border-transparent text-[#5a7a50] hover:text-[#1a3020]"
+              }`}
+            >
+              Field Work
+            </button>
           </div>
         </div>
       </div>
@@ -213,6 +231,24 @@ export default function CollaborationsPage() {
                       src={`${BASE}/${img}`}
                       alt={`Award ${i + 1}`}
                       className="w-full h-full object-contain object-center group-hover:scale-[1.025] transition-transform duration-500"
+                    />
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        )}
+
+        {activeTab === "fieldwork" && (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {fieldworkImages.map((img, i) => (
+              <FadeIn key={img} delay={i * 60}>
+                <div className="group bg-[#f8fbf5] border border-[#d4e8c4] overflow-hidden hover:shadow-md transition-all duration-300">
+                  <div className="overflow-hidden aspect-[4/5] flex items-center justify-center">
+                    <img
+                      src={`${BASE}/${img}`}
+                      alt={`Field work ${i + 1}`}
+                      className="w-full h-full object-contain p-2 group-hover:scale-[1.025] transition-transform duration-500"
                     />
                   </div>
                 </div>
