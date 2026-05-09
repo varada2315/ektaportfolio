@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { Switch, Route, Router as WouterRouter, Link, useLocation } from "wouter";
+import CollaborationsPage from "./pages/CollaborationsPage";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -28,6 +30,8 @@ function FadeIn({ children, className = "", delay = 0 }: { children: React.React
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [location] = useLocation();
+  const isCollabPage = location === "/collaborations";
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -35,38 +39,60 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const links = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Research", href: "#research" },
-    { label: "Collaborations", href: "#collaborations" },
-    { label: "Awards", href: "#awards" },
-  ];
+  const alwaysSolid = isCollabPage;
+  const solid = alwaysSolid || scrolled;
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-white/95 backdrop-blur-sm shadow-sm border-b border-[#d8e5cc]" : "bg-transparent"}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${solid ? "bg-white/95 backdrop-blur-sm shadow-sm border-b border-[#d8e5cc]" : "bg-transparent"}`}>
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <a href="#home" className={`font-serif font-semibold text-base transition-colors ${scrolled ? "text-[#1a3020]" : "text-white"}`}>
+          <Link href="/" className={`font-serif font-semibold text-base transition-colors ${solid ? "text-[#1a3020]" : "text-white"}`}>
             Dr. Ekta Singh
-          </a>
-          <div className="hidden md:flex items-center gap-8">
-            {links.map((link) => (
-              <a key={link.href} href={link.href} className={`text-sm transition-colors hover:opacity-100 ${scrolled ? "text-[#3a5040] hover:text-[#1a3020]" : "text-white/80 hover:text-white"}`}>
+          </Link>
+
+          <div className="hidden md:flex items-center gap-7">
+            {[
+              { label: "Home", href: "/#home" },
+              { label: "About", href: "/#about" },
+              { label: "Research", href: "/#research" },
+              { label: "Collaborations", href: "/collaborations" },
+              { label: "Awards", href: "/#awards" },
+            ].map((link) => (
+              <a
+                key={link.label}
+                href={`${BASE}${link.href}`}
+                className={`text-sm transition-colors ${
+                  (isCollabPage && link.label === "Collaborations")
+                    ? "text-[#5a8a3a] font-medium"
+                    : solid
+                    ? "text-[#3a5040] hover:text-[#1a3020]"
+                    : "text-white/80 hover:text-white"
+                }`}
+              >
                 {link.label}
               </a>
             ))}
           </div>
-          <button className={`md:hidden p-1 transition-colors ${scrolled ? "text-[#3a5040]" : "text-white"}`} onClick={() => setMenuOpen(!menuOpen)}>
+
+          <button className={`md:hidden p-1 ${solid ? "text-[#3a5040]" : "text-white"}`} onClick={() => setMenuOpen(!menuOpen)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               {menuOpen ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M3 12h18M3 6h18M3 18h18" />}
             </svg>
           </button>
         </div>
+
         {menuOpen && (
           <div className="md:hidden bg-white border-t border-[#d8e5cc] py-2">
-            {links.map((link) => (
-              <a key={link.href} href={link.href} className="block px-2 py-2.5 text-sm text-[#3a5040] hover:text-[#1a3020] hover:bg-[#f4f8f0]" onClick={() => setMenuOpen(false)}>{link.label}</a>
+            {[
+              { label: "Home", href: "/#home" },
+              { label: "About", href: "/#about" },
+              { label: "Research", href: "/#research" },
+              { label: "Collaborations", href: "/collaborations" },
+              { label: "Awards", href: "/#awards" },
+            ].map((link) => (
+              <a key={link.label} href={`${BASE}${link.href}`} className="block px-3 py-2.5 text-sm text-[#3a5040] hover:text-[#1a3020] hover:bg-[#f4f8f0]" onClick={() => setMenuOpen(false)}>
+                {link.label}
+              </a>
             ))}
           </div>
         )}
@@ -78,15 +104,11 @@ function Navbar() {
 function HeroSection() {
   return (
     <section id="home" className="relative min-h-[92vh] flex items-center bg-[#1a3020] overflow-hidden">
-      {/* Subtle geometric texture */}
       <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.5) 60px, rgba(255,255,255,0.5) 61px), repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.5) 60px, rgba(255,255,255,0.5) 61px)" }} />
-
-      {/* Right side decorative band */}
       <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[#8aac6a]" />
 
       <div className="relative max-w-5xl mx-auto px-6 lg:px-8 py-24 pt-32 w-full">
         <div className="grid md:grid-cols-[1fr_280px] gap-12 items-center">
-          {/* Left: Text */}
           <div>
             <div className="flex items-center gap-3 mb-8">
               <div className="h-px w-8 bg-[#8aac6a]" />
@@ -96,10 +118,7 @@ function HeroSection() {
             <h1 className="font-serif text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
               Dr. Ekta Singh
             </h1>
-            <p className="text-[#a8c898] text-lg mb-6 font-medium">
-              Assistant Professor – Agronomy
-            </p>
-
+            <p className="text-[#a8c898] text-lg mb-6 font-medium">Assistant Professor – Agronomy</p>
             <div className="h-px w-full max-w-sm bg-white/10 mb-7" />
 
             <p className="text-white/65 text-base leading-relaxed max-w-lg mb-8">
@@ -113,12 +132,11 @@ function HeroSection() {
                 View Research
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
-              <a href="#awards" className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/25 text-white/75 hover:text-white hover:border-white/50 text-sm transition-colors">
-                Awards & Recognition
+              <a href={`${BASE}/collaborations`} className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/25 text-white/75 hover:text-white hover:border-white/50 text-sm transition-colors">
+                Collaborations
               </a>
             </div>
 
-            {/* Stats row */}
             <div className="grid grid-cols-3 gap-0 mt-12 border-t border-white/10 pt-8">
               {[
                 { num: "5+", label: "Awards" },
@@ -133,17 +151,11 @@ function HeroSection() {
             </div>
           </div>
 
-          {/* Right: Portrait */}
           <div className="hidden md:block">
             <div className="relative">
-              {/* Gold corner accent */}
               <div className="absolute -top-3 -right-3 w-16 h-16 border-t-2 border-r-2 border-[#8aac6a]" />
               <div className="absolute -bottom-3 -left-3 w-16 h-16 border-b-2 border-l-2 border-[#8aac6a]/50" />
-              <img
-                src={`${BASE}/pic4.jpeg`}
-                alt="Dr. Ekta Singh"
-                className="w-full aspect-[3/4] object-cover object-top grayscale-[15%]"
-              />
+              <img src={`${BASE}/pic4.jpeg`} alt="Dr. Ekta Singh" className="w-full aspect-[3/4] object-cover object-top grayscale-[15%]" />
             </div>
           </div>
         </div>
@@ -157,15 +169,13 @@ function AboutSection() {
     <section id="about" className="bg-white">
       <div className="max-w-5xl mx-auto px-6 lg:px-8 py-20">
         <div className="grid md:grid-cols-[200px_1fr] gap-12">
-          {/* Left label column */}
           <FadeIn>
             <div className="md:pt-1.5">
-              <div className="writing-mode-vertical hidden md:block">
+              <div className="hidden md:block">
                 <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#7aaa5a] mb-4">01</p>
                 <h2 className="font-serif text-2xl font-bold text-[#1a3020]">About</h2>
                 <div className="w-px h-12 bg-[#8aac6a]/40 mt-4" />
               </div>
-              {/* Mobile heading */}
               <div className="md:hidden mb-6">
                 <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#7aaa5a] mb-1">01</p>
                 <h2 className="font-serif text-2xl font-bold text-[#1a3020]">About</h2>
@@ -179,8 +189,8 @@ function AboutSection() {
               <p className="text-[#334a33] leading-relaxed">
                 Dr. Ekta Singh is a distinguished Indian academician, agronomist, and researcher known for her
                 contributions to agricultural science and sustainable farming practices. She serves as an Assistant
-                Professor in Agronomy and is dedicated to advancing agricultural innovation for the benefit of farmers
-                and society.
+                Professor in Agronomy and is dedicated to advancing agricultural innovation for the benefit of
+                farmers and society.
               </p>
             </FadeIn>
             <FadeIn delay={140}>
@@ -197,12 +207,9 @@ function AboutSection() {
                 Dr. Singh has received international recognition as{" "}
                 <span className="font-semibold text-[#1a3020]">World Research Fellow (UK)</span> and{" "}
                 <span className="font-semibold text-[#1a3020]">FRSB (UK)</span>. She has also been honored with the
-                title <span className="font-semibold text-[#1a3020]">Icon of Bihar 2026</span>. Through her teaching
-                and research, she promotes scientific innovation, sustainable agriculture, and farmer-centered development.
+                title <span className="font-semibold text-[#1a3020]">Icon of Bihar 2026</span>.
               </p>
             </FadeIn>
-
-            {/* Credential chips row */}
             <FadeIn delay={260}>
               <div className="flex flex-wrap gap-2 pt-2">
                 {["Assistant Professor, Agronomy", "World Research Fellow, UK", "FRSB – United Kingdom", "Icon of Bihar 2026", "Sir C.V. Raman Awardee"].map((tag) => (
@@ -224,7 +231,6 @@ function ResearchSection() {
     { num: "03", title: "Sustainable Agronomic Systems", desc: "Integrated crop management, conservation tillage, and precision agriculture." },
     { num: "04", title: "Climate-Resilient Agriculture", desc: "Research on drought-tolerant varieties and water-use optimization." },
   ];
-
   const contributions = [
     "Crop physiology research on photosynthetic efficiency and nutrient uptake modeling",
     "Soil–crop interaction research and rhizosphere microbiome analysis",
@@ -238,16 +244,13 @@ function ResearchSection() {
     <section id="research" className="bg-[#f4f8f0]">
       <div className="max-w-5xl mx-auto px-6 lg:px-8 py-20">
         <FadeIn>
-          <div className="flex items-end justify-between mb-12">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#7aaa5a] mb-1">02</p>
-              <h2 className="font-serif text-2xl font-bold text-[#1a3020]">Research Expertise</h2>
-              <div className="w-8 h-0.5 bg-[#8aac6a] mt-3" />
-            </div>
+          <div className="mb-12">
+            <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#7aaa5a] mb-1">02</p>
+            <h2 className="font-serif text-2xl font-bold text-[#1a3020]">Research Expertise</h2>
+            <div className="w-8 h-0.5 bg-[#8aac6a] mt-3" />
           </div>
         </FadeIn>
 
-        {/* Numbered research areas */}
         <div className="grid md:grid-cols-2 gap-px bg-[#d4e8c4] border border-[#d4e8c4] mb-12">
           {areas.map((area, i) => (
             <FadeIn key={area.title} delay={i * 70}>
@@ -264,7 +267,6 @@ function ResearchSection() {
           ))}
         </div>
 
-        {/* Scientific Contributions — dark band */}
         <FadeIn delay={100}>
           <div className="bg-[#1a3020] px-8 py-8">
             <h3 className="text-xs font-semibold tracking-[0.2em] uppercase text-[#8aac6a] mb-5">Scientific Contributions</h3>
@@ -288,67 +290,50 @@ function ResearchSection() {
   );
 }
 
-const collaborators = [
-  {
-    image: "pic1.jpeg",
-    name: "Dr. Nagendra Kumar Singh (N.K. Singh)",
-    role: "National Professor, Dr. B.P. Pal Chair and JC Bose National Fellow",
-    institution: "ICAR – National Institute for Plant Biotechnology",
-    sub: "Indian Agricultural Research Institute (IARI), New Delhi",
-  },
-  {
-    image: "pic2.jpeg",
-    name: "Dr. S. Solomon",
-    role: "Former Vice Chancellor",
-    institution: "CSA University, Kanpur",
-    sub: "",
-  },
-  {
-    image: "pic3.jpeg",
-    name: "Dr. Dinesh Kumar Singh",
-    role: "Director",
-    institution: "Indian Sugarcane Research Institute",
-    sub: "Lucknow",
-  },
-];
-
-function CollaborationsSection() {
+function CollaborationsPreview() {
   return (
     <section id="collaborations" className="bg-white">
       <div className="max-w-5xl mx-auto px-6 lg:px-8 py-20">
         <FadeIn>
-          <div className="mb-12">
-            <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#7aaa5a] mb-1">03</p>
-            <h2 className="font-serif text-2xl font-bold text-[#1a3020]">Academic Collaborations</h2>
-            <div className="w-8 h-0.5 bg-[#8aac6a] mt-3" />
+          <div className="flex items-end justify-between mb-10">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#7aaa5a] mb-1">03</p>
+              <h2 className="font-serif text-2xl font-bold text-[#1a3020]">Academic Collaborations</h2>
+              <div className="w-8 h-0.5 bg-[#8aac6a] mt-3" />
+            </div>
+            <a href={`${BASE}/collaborations`} className="hidden md:inline-flex items-center gap-2 text-sm text-[#3a5a30] hover:text-[#1a3020] border-b border-[#8aac6a]/40 pb-0.5 transition-colors">
+              View all collaborations
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
           </div>
         </FadeIn>
 
-        <div className="grid md:grid-cols-3 gap-7">
-          {collaborators.map((c, i) => (
-            <FadeIn key={c.name} delay={i * 100}>
-              <div className="group">
-                <div className="overflow-hidden border border-[#d4e8c4] mb-4">
-                  <img
-                    src={`${BASE}/${c.image}`}
-                    alt={c.name}
-                    className="w-full aspect-[4/3] object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
-                  />
+        {/* Preview strip — 3 images side by side */}
+        <div className="grid md:grid-cols-3 gap-5 mb-8">
+          {[
+            { img: "pic1.jpeg", name: "Dr. N.K. Singh", role: "National Professor, ICAR-NIPB, IARI New Delhi" },
+            { img: "collab1.jpeg", name: "Dr. U.S. Gautam & Dr. A.K. Singh", role: "Ex. Vice Chancellors, BAUT & CSA University" },
+            { img: "collab4.jpeg", name: "Dr. J. Singh & Dr. T.K. Srivastava", role: "Principal Scientists, UPCSR & ICAR-IISR" },
+          ].map((item, i) => (
+            <FadeIn key={item.img} delay={i * 80}>
+              <div className="group overflow-hidden border border-[#d4e8c4]">
+                <div className="overflow-hidden aspect-[4/3]">
+                  <img src={`${BASE}/${item.img}`} alt={item.name} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
                 </div>
-                <div className="pl-0.5">
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <div className="w-3 h-px bg-[#8aac6a]" />
-                    <span className="text-[10px] font-semibold tracking-widest uppercase text-[#7aaa5a]">Collaborator {String(i + 1).padStart(2, "0")}</span>
-                  </div>
-                  <h3 className="font-semibold text-[#1a3020] text-sm mb-1 leading-snug">{c.name}</h3>
-                  <p className="text-xs text-[#5a7a50] leading-relaxed mb-1.5">{c.role}</p>
-                  <p className="text-xs text-[#7a9070] leading-relaxed">{c.institution}</p>
-                  {c.sub && <p className="text-xs text-[#9aaa90]">{c.sub}</p>}
+                <div className="p-4 border-t border-[#d4e8c4]">
+                  <p className="font-semibold text-[#1a3020] text-xs leading-snug">{item.name}</p>
+                  <p className="text-xs text-[#7a9070] mt-0.5 leading-snug">{item.role}</p>
                 </div>
               </div>
             </FadeIn>
           ))}
         </div>
+
+        <FadeIn delay={200}>
+          <a href={`${BASE}/collaborations`} className="md:hidden inline-flex items-center gap-2 text-sm text-[#3a5a30] hover:text-[#1a3020] border-b border-[#8aac6a]/40 pb-0.5 transition-colors">
+            View all collaborations →
+          </a>
+        </FadeIn>
       </div>
     </section>
   );
@@ -386,9 +371,7 @@ function AwardsSection() {
                   <h3 className="text-white/90 text-sm font-medium leading-snug mb-0.5">{award.title}</h3>
                   <p className="text-white/35 text-xs">{award.body}</p>
                 </div>
-                {award.highlight && (
-                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#8aac6a] mt-1.5" />
-                )}
+                {award.highlight && <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#8aac6a] mt-1.5" />}
               </div>
             </FadeIn>
           ))}
@@ -402,13 +385,12 @@ function VisionSection() {
   return (
     <section className="bg-[#f4f8f0] border-t border-[#d4e8c4]">
       <div className="max-w-5xl mx-auto px-6 lg:px-8 py-16">
-        <div className="grid md:grid-cols-[1fr_1px_1fr] gap-0 md:divide-x-0">
+        <div className="grid md:grid-cols-[1fr_1px_1fr] gap-0">
           <FadeIn>
             <div className="md:pr-12 mb-10 md:mb-0">
               <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#7aaa5a] mb-4">Research Philosophy</p>
               <blockquote className="font-serif text-xl text-[#1a3020] leading-relaxed">
-                "Bridging modern agricultural research with practical farming applications to strengthen rural livelihoods
-                and promote a sustainable, farmer-centric future."
+                "Bridging modern agricultural research with practical farming applications to strengthen rural livelihoods and promote a sustainable, farmer-centric future."
               </blockquote>
               <p className="text-[#7a9070] text-sm mt-4">— Dr. Ekta Singh</p>
             </div>
@@ -449,8 +431,13 @@ function Footer() {
             <p className="text-white/35 text-xs mt-0.5">Agronomy | Crop Science | Sustainable Agriculture</p>
           </div>
           <div className="flex items-center gap-6">
-            {["About", "Research", "Collaborations", "Awards"].map((link) => (
-              <a key={link} href={`#${link.toLowerCase()}`} className="text-xs text-white/30 hover:text-white/55 transition-colors">{link}</a>
+            {[
+              { label: "About", href: "/#about" },
+              { label: "Research", href: "/#research" },
+              { label: "Collaborations", href: "/collaborations" },
+              { label: "Awards", href: "/#awards" },
+            ].map((link) => (
+              <a key={link.label} href={`${BASE}${link.href}`} className="text-xs text-white/30 hover:text-white/55 transition-colors">{link.label}</a>
             ))}
           </div>
           <p className="text-xs text-white/20">© {new Date().getFullYear()}</p>
@@ -460,17 +447,37 @@ function Footer() {
   );
 }
 
-export default function App() {
+function HomePage() {
   return (
-    <div className="min-h-screen">
-      <Navbar />
+    <>
       <HeroSection />
       <AboutSection />
       <ResearchSection />
-      <CollaborationsSection />
+      <CollaborationsPreview />
       <AwardsSection />
       <VisionSection />
       <Footer />
-    </div>
+    </>
+  );
+}
+
+function CollaborationsLayout() {
+  return (
+    <>
+      <CollaborationsPage />
+      <Footer />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+      <Navbar />
+      <Switch>
+        <Route path="/collaborations" component={CollaborationsLayout} />
+        <Route path="/" component={HomePage} />
+      </Switch>
+    </WouterRouter>
   );
 }
