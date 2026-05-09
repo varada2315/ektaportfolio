@@ -120,6 +120,15 @@ function CollabCard({ collab, index }: { collab: Collaborator; index: number }) 
 }
 
 export default function CollaborationsPage() {
+  const [activeTab, setActiveTab] = useState<"collaborations" | "awards">("collaborations");
+
+  const awardsImages = [
+    "awards/award1.jpeg",
+    "awards/award2.jpeg",
+    "awards/award3.jpeg",
+    "awards/award4.jpeg",
+  ];
+
   return (
     <div className="min-h-screen bg-[#f4f8f0]">
       {/* Page hero band */}
@@ -128,12 +137,11 @@ export default function CollaborationsPage() {
           <FadeIn>
             <div className="flex items-center gap-3 mb-4">
               <div className="h-px w-6 bg-[#8aac6a]" />
-              <span className="text-[#8aac6a] text-xs font-semibold tracking-[0.2em] uppercase">Academic Network</span>
+              <span className="text-[#8aac6a] text-xs font-semibold tracking-[0.2em] uppercase">Gallery & Honors</span>
             </div>
-            <h1 className="font-serif text-4xl font-bold text-white mb-3">Academic Collaborations</h1>
+            <h1 className="font-serif text-4xl font-bold text-white mb-3">Gallery</h1>
             <p className="text-white/55 text-sm max-w-lg leading-relaxed">
-              Dr. Ekta Singh has worked alongside distinguished scientists, vice chancellors, and national fellows
-              across premier Indian agricultural universities and research institutions.
+              A visual journey of Dr. Ekta Singh's academic collaborations with distinguished scientists, and moments of recognition and awards.
             </p>
           </FadeIn>
         </div>
@@ -157,13 +165,61 @@ export default function CollaborationsPage() {
         </div>
       </div>
 
-      {/* Gallery grid */}
-      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-14">
-        <div className="grid md:grid-cols-2 gap-5">
-          {allCollaborations.map((collab, i) => (
-            <CollabCard key={collab.image} collab={collab} index={i} />
-          ))}
+      {/* Tabs */}
+      <div className="border-b border-[#d4e8c4] bg-white sticky top-16 z-40">
+        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+          <div className="flex items-center gap-8">
+            <button
+              onClick={() => setActiveTab("collaborations")}
+              className={`py-4 text-sm font-medium transition-colors border-b-2 ${
+                activeTab === "collaborations"
+                  ? "border-[#8aac6a] text-[#1a3020]"
+                  : "border-transparent text-[#5a7a50] hover:text-[#1a3020]"
+              }`}
+            >
+              Academic Collaborators
+            </button>
+            <button
+              onClick={() => setActiveTab("awards")}
+              className={`py-4 text-sm font-medium transition-colors border-b-2 ${
+                activeTab === "awards"
+                  ? "border-[#8aac6a] text-[#1a3020]"
+                  : "border-transparent text-[#5a7a50] hover:text-[#1a3020]"
+              }`}
+            >
+              Awards
+            </button>
+          </div>
         </div>
+      </div>
+
+      {/* Gallery content */}
+      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-14 min-h-[50vh]">
+        {activeTab === "collaborations" && (
+          <div className="grid md:grid-cols-2 gap-5">
+            {allCollaborations.map((collab, i) => (
+              <CollabCard key={collab.image} collab={collab} index={i} />
+            ))}
+          </div>
+        )}
+
+        {activeTab === "awards" && (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {awardsImages.map((img, i) => (
+              <FadeIn key={img} delay={i * 60}>
+                <div className="group bg-white border border-[#d4e8c4] overflow-hidden hover:shadow-md transition-all duration-300">
+                  <div className="overflow-hidden aspect-[4/3] flex items-center justify-center p-3 bg-white">
+                    <img
+                      src={`${BASE}/${img}`}
+                      alt={`Award ${i + 1}`}
+                      className="w-full h-full object-contain object-center group-hover:scale-[1.025] transition-transform duration-500"
+                    />
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        )}
 
         {/* Back link */}
         <FadeIn delay={200}>

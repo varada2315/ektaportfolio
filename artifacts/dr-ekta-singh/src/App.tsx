@@ -31,7 +31,7 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [location] = useLocation();
-  const isCollabPage = location === "/collaborations";
+  const isCollabPage = location === "/gallery";
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -55,14 +55,15 @@ function Navbar() {
               { label: "Home", href: "/#home" },
               { label: "About", href: "/#about" },
               { label: "Research", href: "/#research" },
-              { label: "Collaborations", href: "/collaborations" },
+              { label: "Gallery", href: "/gallery" },
               { label: "Awards", href: "/#awards" },
+              { label: "Memberships", href: "/#memberships" },
             ].map((link) => (
               <a
                 key={link.label}
                 href={`${BASE}${link.href}`}
                 className={`text-sm transition-colors ${
-                  (isCollabPage && link.label === "Collaborations")
+                  (isCollabPage && link.label === "Gallery")
                     ? "text-[#5a8a3a] font-medium"
                     : solid
                     ? "text-[#3a5040] hover:text-[#1a3020]"
@@ -87,8 +88,9 @@ function Navbar() {
               { label: "Home", href: "/#home" },
               { label: "About", href: "/#about" },
               { label: "Research", href: "/#research" },
-              { label: "Collaborations", href: "/collaborations" },
+              { label: "Gallery", href: "/gallery" },
               { label: "Awards", href: "/#awards" },
+              { label: "Memberships", href: "/#memberships" },
             ].map((link) => (
               <a key={link.label} href={`${BASE}${link.href}`} className="block px-3 py-2.5 text-sm text-[#3a5040] hover:text-[#1a3020] hover:bg-[#f4f8f0]" onClick={() => setMenuOpen(false)}>
                 {link.label}
@@ -132,8 +134,8 @@ function HeroSection() {
                 View Research
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
-              <a href={`${BASE}/collaborations`} className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/25 text-white/75 hover:text-white hover:border-white/50 text-sm transition-colors">
-                Collaborations
+              <a href={`${BASE}/gallery`} className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/25 text-white/75 hover:text-white hover:border-white/50 text-sm transition-colors">
+                Gallery
               </a>
             </div>
 
@@ -301,8 +303,8 @@ function CollaborationsPreview() {
               <h2 className="font-serif text-2xl font-bold text-[#1a3020]">Academic Collaborations</h2>
               <div className="w-8 h-0.5 bg-[#8aac6a] mt-3" />
             </div>
-            <a href={`${BASE}/collaborations`} className="hidden md:inline-flex items-center gap-2 text-sm text-[#3a5a30] hover:text-[#1a3020] border-b border-[#8aac6a]/40 pb-0.5 transition-colors">
-              View all collaborations
+            <a href={`${BASE}/gallery`} className="hidden md:inline-flex items-center gap-2 text-sm text-[#3a5a30] hover:text-[#1a3020] border-b border-[#8aac6a]/40 pb-0.5 transition-colors">
+              View gallery
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
@@ -330,8 +332,8 @@ function CollaborationsPreview() {
         </div>
 
         <FadeIn delay={200}>
-          <a href={`${BASE}/collaborations`} className="md:hidden inline-flex items-center gap-2 text-sm text-[#3a5a30] hover:text-[#1a3020] border-b border-[#8aac6a]/40 pb-0.5 transition-colors">
-            View all collaborations →
+          <a href={`${BASE}/gallery`} className="md:hidden inline-flex items-center gap-2 text-sm text-[#3a5a30] hover:text-[#1a3020] border-b border-[#8aac6a]/40 pb-0.5 transition-colors">
+            View gallery →
           </a>
         </FadeIn>
       </div>
@@ -372,6 +374,46 @@ function AwardsSection() {
                   <p className="text-white/35 text-xs">{award.body}</p>
                 </div>
                 {award.highlight && <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#8aac6a] mt-1.5" />}
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MembershipsSection() {
+  const memberships = [
+    "Indian Society of Soil Science (ISSS)",
+    "Indian Society of Agricultural Engineers (ISAE)",
+    "Indian Society of Crop Improvement (ISCI)",
+    "National Academy of Agricultural Sciences (NAAS)",
+    "Indian Science Congress Association (ISCA)",
+    "Indian Ecological Society",
+    "American Society of Agronomy",
+    "Crop Science Society of American",
+    "Soil Science Society of America",
+    "Indian Institute of Public Administration"
+  ];
+
+  return (
+    <section id="memberships" className="bg-white">
+      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-20">
+        <FadeIn>
+          <div className="mb-12">
+            <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#7aaa5a] mb-1">05</p>
+            <h2 className="font-serif text-2xl font-bold text-[#1a3020]">Memberships</h2>
+            <div className="w-8 h-0.5 bg-[#8aac6a] mt-3" />
+          </div>
+        </FadeIn>
+
+        <div className="grid md:grid-cols-2 gap-x-12 gap-y-1">
+          {memberships.map((membership, i) => (
+            <FadeIn key={membership} delay={i * 40}>
+              <div className="flex items-start gap-4 py-4 border-b border-[#edf5e5]">
+                <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#8aac6a] mt-2" />
+                <p className="text-[#3a5040] text-sm leading-relaxed">{membership}</p>
               </div>
             </FadeIn>
           ))}
@@ -434,8 +476,9 @@ function Footer() {
             {[
               { label: "About", href: "/#about" },
               { label: "Research", href: "/#research" },
-              { label: "Collaborations", href: "/collaborations" },
+              { label: "Gallery", href: "/gallery" },
               { label: "Awards", href: "/#awards" },
+              { label: "Memberships", href: "/#memberships" },
             ].map((link) => (
               <a key={link.label} href={`${BASE}${link.href}`} className="text-xs text-white/30 hover:text-white/55 transition-colors">{link.label}</a>
             ))}
@@ -455,6 +498,7 @@ function HomePage() {
       <ResearchSection />
       <CollaborationsPreview />
       <AwardsSection />
+      <MembershipsSection />
       <VisionSection />
       <Footer />
     </>
@@ -475,7 +519,7 @@ export default function App() {
     <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
       <Navbar />
       <Switch>
-        <Route path="/collaborations" component={CollaborationsLayout} />
+        <Route path="/gallery" component={CollaborationsLayout} />
         <Route path="/" component={HomePage} />
       </Switch>
     </WouterRouter>
